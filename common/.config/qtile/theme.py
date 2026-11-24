@@ -63,17 +63,49 @@ wallpapers_dir = os.path.expanduser(
 is_random = looks.get("is_random", 0) == 1
 
 # ---------------------------------------------------------------------------
-# Wallpaper state + theming. Two speeds:
-# - FAST PATH (every plain `mod+ctrl+r`): the applied wallpaper is stored in
-#   ~/.cache/qtile-wallpaper and the wallust scheme in ~/.cache/wallust/.
-#   Import just reads both files — zero subprocesses, zero flicker.
-# - SLOW PATH (first run, wiped cache, or changed wallpaper): pick the file,
+# Wallpaper state + theming. Three speeds:
+# - SLOW PATH (once per login/boot): boot ID + login session ID stored in
+#   ~/.cache/qtile-wallpaper-session changes. Pick a fresh random wallpaper,
 #   store it, then run wallust + repaint synchronously so the colors below
-#   always match the wallpaper. Only `mod+w` takes this path deliberately;
-#   plain restarts never re-roll anymore.
+#   always match the image. This is the automatic "changes at login" path.
+# - FAST PATH (every plain `mod+ctrl+r`): applied wallpaper is stored in
+#   ~/.cache/qtile-wallpaper and the scheme in ~/.cache/wallust/. Import just
+#   reads both files — zero subprocesses, zero flicker, no re-roll.
+# - MANUAL (`mod+w`): keys.py picks + stores + applies, then restarts. The
+#   session token is unchanged, so that restart stays on the fast path.
 # ---------------------------------------------------------------------------
 wallpaper_state_file = "{}/.cache/qtile-wallpaper".format(home)
+wallpaper_session_file = "{}/.cache/qtile-wallpaper-session".format(home)
 cache_colors = "{}/.cache/wallust/qtile-colors.json".format(home)
+
+
+def session_token():
+    """Boot ID + login session ID: changes on each boot/login, stable across
+    qtile's in-process config reload on `mod+ctrl+r` (config.load(), same PID
+    and environment)."""
+    boot_id = ""
+    try:
+        with open("/proc/sys/kernel/random/boot_id") as f:
+            boot_id = f.read().strip()
+    except OSError:
+        pass
+    return "{}:{}".format(boot_id, os.environ.get("XDG_SESSION_ID", ""))
+
+
+def read_stored_session():
+    try:
+        with open(wallpaper_session_file) as f:
+            return f.read().strip()
+    except OSError:
+        return None
+
+
+def store_session(token):
+    try:
+        with open(wallpaper_session_file, "w") as f:
+            f.write(token)
+    except OSError:
+        pass
 
 
 def read_stored_wallpaper():
@@ -120,16 +152,20 @@ def apply_theme(wallpaper_path):
         )
 
 
+token = session_token()
 stored_wallpaper = read_stored_wallpaper()
-if is_random:
-    final_wallpaper = os.path.expanduser(
-        stored_wallpaper or random_wallpaper(wallpapers_dir, wallpaper)
-    )
+new_login = read_stored_session() != token
+
+if is_random and (new_login or stored_wallpaper is None):
+    final_wallpaper = os.path.expanduser(random_wallpaper(wallpapers_dir, wallpaper))
+elif is_random:
+    final_wallpaper = os.path.expanduser(stored_wallpaper or wallpaper)
 else:
     final_wallpaper = os.path.expanduser(wallpaper)
 
-if stored_wallpaper != final_wallpaper or not os.path.isfile(cache_colors):
+if new_login or stored_wallpaper != final_wallpaper or not os.path.isfile(cache_colors):
     store_wallpaper(final_wallpaper)
+    store_session(token)
     apply_theme(final_wallpaper)
 
 # ---------------------------------------------------------------------------
