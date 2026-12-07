@@ -58,6 +58,8 @@ The user (`pannet1`, systems architect & full-stack founder at ecomsense) is eme
 
 11. **Tone:** Blunt, pragmatic, commercially honest. No sycophancy, no corporate fluff, no unsolicited deep architecture rabbit holes.
 
+12. **No Pure Software-Only Campaigns:** Do NOT suggest, propose, or design pure software-only campaigns. Every commercial campaign must involve physical hardware, on-site/field services, repairs, or tangible infrastructure.
+
 ---
 
 ## 🗺️ ACTIVE REPOSITORIES & CURRENT STATE

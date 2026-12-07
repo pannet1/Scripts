@@ -1,0 +1,20 @@
+[Unit]
+Description=no-mistakes background daemon
+
+[Service]
+Type=simple
+# continue: a step the kernel OOM-kills must not SIGTERM the rest of the unit.
+# stop (the default) terminates every process in the service, which is how one
+# step's allocation used to fail every other in-flight run.
+OOMPolicy=continue
+ExecStart=/home/pannet1/.no-mistakes/bin/no-mistakes daemon run --root /home/pannet1/.no-mistakes
+WorkingDirectory=/home/pannet1/.no-mistakes
+Environment="HOME=/home/pannet1"
+Environment="PATH=/home/pannet1/.local/bin:/home/pannet1/go/bin:/home/pannet1/.cargo/bin:/home/pannet1/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/local/sbin:/usr/bin:/bin:/usr/sbin:/sbin"
+StandardOutput=append:/home/pannet1/.no-mistakes/logs/daemon-bootstrap.log
+StandardError=append:/home/pannet1/.no-mistakes/logs/daemon-bootstrap.log
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target
