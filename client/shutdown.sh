@@ -29,7 +29,14 @@ if db_path:
         conn = sqlite3.connect(db_path, timeout=10)
         conn.row_factory = sqlite3.Row
         c = conn.cursor()
-        c.execute("SELECT task, action, time, status FROM active_actions WHERE COALESCE(status, '') != 'done' ORDER BY time, id")
+        c.execute(
+            "SELECT a.task, a.action, a.time, a.status "
+            "FROM active_actions a "
+            "LEFT JOIN campaigns c ON a.campaign_slug = c.slug "
+            "WHERE COALESCE(a.status, '') != 'done' "
+            "AND (a.campaign_slug IS NULL OR TRIM(a.campaign_slug) = '' OR c.status = 'active') "
+            "ORDER BY a.time, a.id"
+        )
         rows = c.fetchall()
         conn.close()
         for r in rows:
