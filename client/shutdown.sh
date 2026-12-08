@@ -8,7 +8,12 @@ fi
 
 # System upgrade (unattended)
 if [ "$NO_POWEROFF" -eq 0 ]; then
-    topgrade -y --no-ask-retry --no-tmux || true
+    topgrade -y --no-ask-retry --no-tmux --only system || true
+    if command -v apt-get >/dev/null 2>&1; then
+        sudo apt-get autoremove -y || true
+        sudo apt-get autoclean -y || true
+    fi
+    topgrade -y --no-ask-retry --no-tmux --disable system || true
 fi
 
 # Sync tasks.json from sales.db (generated strictly within fastapi-apps/ dir)
