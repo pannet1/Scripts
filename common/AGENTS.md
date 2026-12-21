@@ -71,6 +71,7 @@ All projects are located under `/home/pannet1/programs/github.com/pannet1/`:
 | **`breadwinner`** | Commercial memory, persona registry, commercial campaign decision gate, and chronological field action schedule. | Business Automation Expert |
 | **`ecomsense.in`** | Commercial public storefront and backend: Mumbai VPS hosting, schematics indexing, auctions, and smart home quoting wizard. | Domain Reseller, Technician |
 | **`PCBView`** | Zero-cost client-side WebAssembly boardview viewer for `.brd` and `.asc` files; magnet for laptop/mobile technicians. | Computer Service Technician |
+| **`laptop-diagnostics`** | FastAPI interactive motherboard power-sequence DAG generator (`G3`→`S5`→`S3`→`S0`→`eDP`), one-probe-at-a-time bench diagnostics, and embedded `PCBView` WASM. | Computer Service Technician |
 | **`ApartmentThread`** | Indian modular switchboard firmware and local-first hardware demo boards for residential automation. | Home Automation Specialist |
 | **`siliconhouse`** | Client DNS records, reseller hosting tiers, and domain registration endpoints. | Domain Reseller Hosting |
 | **`test-suite`** | USB-bootable automated hardware diagnostic suite (battery, RAM, NVMe) for evaluating used laptops before purchase. | Used Computer Salesman |
