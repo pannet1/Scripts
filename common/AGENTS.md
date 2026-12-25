@@ -60,6 +60,11 @@ The user (`pannet1`, systems architect & full-stack founder at ecomsense) is eme
 
 12. **No Pure Software-Only Campaigns:** Do NOT suggest, propose, or design pure software-only campaigns. Every commercial campaign must involve physical hardware, on-site/field services, repairs, or tangible infrastructure.
 
+13. **Campaign Status Semantics & Pattern-Based Rescheduling:**
+   - **`disagreed` (Silent AI-Only Signal):** Never talk to the human about `disagreed` campaigns or their tasks. Their only purpose in `breadwinner` is so the AI knows the human already decided against them and will not duplicate or re-propose them in the future.
+   - **`completed` (Calibration Signal):** `completed` means the human already executed the campaign—which may have succeeded (generated revenue) or been unsuccessful (`Rs 0`). Use `completed` outcomes against `asset-manager` ledger revenue to calibrate future campaigns.
+   - **Pattern-Based Scheduling & Deferred Evening Queue:** Decide schedule order directly from execution patterns instead of asking the user. Allocate realistic time blocks (`30–60 min`) for tasks that are practically completable in that window (a small guaranteed cash win beats an unrealistic large plan). When a campaign persists for days and tasks keep getting postponed repeatedly, treat them as slow/high-friction and line them up in the later evening (`19:00–20:55`)—even if finishing all of them that evening is impractical—solely to keep them in the list for AI memory without blocking daytime cash execution.
+
 ---
 
 ## 🗺️ ACTIVE REPOSITORIES & CURRENT STATE
