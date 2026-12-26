@@ -65,6 +65,10 @@ The user (`pannet1`, systems architect & full-stack founder at ecomsense) is eme
    - **`completed` (Calibration Signal):** `completed` means the human already executed the campaign—which may have succeeded (generated revenue) or been unsuccessful (`Rs 0`). Use `completed` outcomes against `asset-manager` ledger revenue to calibrate future campaigns.
    - **Pattern-Based Scheduling & Deferred Evening Queue:** Decide schedule order directly from execution patterns instead of asking the user. Allocate realistic time blocks (`30–60 min`) for tasks that are practically completable in that window (a small guaranteed cash win beats an unrealistic large plan). When a campaign persists for days and tasks keep getting postponed repeatedly, treat them as slow/high-friction and line them up in the later evening (`19:00–20:55`)—even if finishing all of them that evening is impractical—solely to keep them in the list for AI memory without blocking daytime cash execution.
 
+14. **Campaign Task Immutability (Write-Once, Read-Only for AI):**
+   - **Create Once at Coining:** AI creates tasks (`POST /api/actions`) **only once when coining a new campaign** (object-pivoted: 1 physical object = 1 campaign, never duplicated).
+   - **Read-Only Afterward & Never Delete:** After a campaign's tasks are created, those tasks are **strictly read-only for AI**. AI must **never delete (`DELETE /api/actions/{id}`)** or overwrite existing campaign tasks—only the human manages/completes them, and the Breadwinner app automatically marks the campaign `completed` once all tasks are `done`.
+
 ---
 
 ## 🗺️ ACTIVE REPOSITORIES & CURRENT STATE
