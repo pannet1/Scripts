@@ -4,13 +4,13 @@ set -euo pipefail
 [ "$(id -u)" -ne 0 ] || { echo "Run as normal user (no sudo): $0"; exit 1; }
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-export PATH="$HOME/.local/bin:$HOME/.opencode/bin:$HOME/.local/share/pnpm/bin:$PATH"
+export PATH="$HOME/.local/bin:$HOME/.local/share/pnpm/bin:$PATH"
 
 ok()   { echo "  $1 ✓"; }
 fail() { echo "  $1 ✗"; }
 fix()  { echo "  → $1"; }
 step() { echo ""; echo "--- $1 ---"; }
-check_cmd() { command -v "$1" &>/dev/null || [ -x "$HOME/.local/bin/$1" ] || [ -x "$HOME/.opencode/bin/$1" ] || [ -x "$HOME/.bun/bin/$1" ] || [ -x "$HOME/.local/share/pnpm/bin/$1" ]; }
+check_cmd() { command -v "$1" &>/dev/null || [ -x "$HOME/.local/bin/$1" ] || [ -x "$HOME/.bun/bin/$1" ] || [ -x "$HOME/.local/share/pnpm/bin/$1" ]; }
 
 ensure_pkg() {
     local missing=""
@@ -177,20 +177,6 @@ sudo apt --fix-broken install -y
 sudo apt dist-upgrade -y
 sudo apt autoremove -y
 ok "system up to date"
-
-# ── OpenCode (early, so we can fix issues during install) ──
-step "OpenCode"
-ensure_pkg curl
-if check_cmd opencode; then
-    ok "opencode binary"
-else
-    fail "opencode"
-    fix "installing opencode"
-    curl -fsSL https://opencode.ai/install -o /tmp/opencode-install.sh
-    bash /tmp/opencode-install.sh
-    rm -f /tmp/opencode-install.sh
-    ok "opencode installed"
-fi
 
 # ── Core packages ──
 step "Core packages"

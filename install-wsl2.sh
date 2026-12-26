@@ -204,17 +204,8 @@ configure_wsl_networking() {
 }
 configure_wsl_networking
 
-# ── 8. OpenCode + MCP Browser ──
-step "8/10: OpenCode & MCP Browser"
-if check_cmd opencode; then
-    ok "opencode binary"
-else
-    fail "opencode binary"
-    fix "installing opencode"
-    curl -fsSL https://opencode.ai/install | bash -s -- --no-modify-path
-    ok "opencode installed"
-fi
-
+# ── 8. MCP Browser ──
+step "8/10: MCP Browser"
 if check_cmd chrome-devtools-axi; then
     ok "chrome-devtools-axi"
 else
@@ -355,7 +346,7 @@ if [ -d "$SECRETS_DIR" ]; then
     ok "secrets symlinked"
 fi
 
-# .agents symlink (opencode agent runtime)
+# .agents symlink
 AGENTS_DIR="$HOME/programs/shell/github.com/pannet1/Scripts/agents"
 if [ -d "$AGENTS_DIR" ]; then
     ln -sfn "$AGENTS_DIR" "$HOME/.agents"
